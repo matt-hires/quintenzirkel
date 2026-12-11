@@ -64,6 +64,7 @@ tbody tr{cursor:pointer}tbody tr.on{background:color-mix(in srgb,var(--t) 22%,tr
 <p class="lead">Außen die Tonarten im Quintenzirkel, innen die Stufen der gewählten Tonart: Töne, Dreiklänge, Septakkorde und Modi.</p>
 <div class="tabs" role="group" aria-label="Tonleitersystem">
 <button data-sys="dur" aria-pressed="true">Dur</button>
+<button data-sys="moll" aria-pressed="false">Moll</button>
 <button data-sys="hmoll" aria-pressed="false">Harm. Moll</button>
 <button data-sys="mmoll" aria-pressed="false">Mel. Moll</button>
 <button data-sys="hdur" aria-pressed="false">Harm. Dur</button>
@@ -82,6 +83,7 @@ tbody tr{cursor:pointer}tbody tr.on{background:color-mix(in srgb,var(--t) 22%,tr
 const L='CDEFGAB',LS=[0,2,4,5,7,9,11],MAJ=[0,2,4,5,7,9,11],NATMIN=[0,2,3,5,7,8,10];
 const SYS={
 dur:{iv:[0,2,4,5,7,9,11],minor:false,sub:'',modes:['Ionisch','Dorisch','Phrygisch','Lydisch','Mixolydisch','Äolisch','Lokrisch']},
+moll:{iv:[0,2,3,5,7,8,10],minor:true,sub:'',modes:['Äolisch','Lokrisch','Ionisch','Dorisch','Phrygisch','Lydisch','Mixolydisch']},
 hmoll:{iv:[0,2,3,5,7,8,11],minor:true,sub:'harmonisch',modes:['Harmonisch Moll','Lokrisch ♮6','Ionisch ♯5','Dorisch ♯4','Phrygisch-Dominant','Lydisch ♯2','Alteriert ♭♭7']},
 mmoll:{iv:[0,2,3,5,7,9,11],minor:true,sub:'melodisch',modes:['Melodisch Moll','Dorisch ♭2','Lydisch ♯5','Lydisch ♭7','Mixolydisch ♭6','Lokrisch ♮2','Alteriert']},
 hdur:{iv:[0,2,4,5,7,8,11],minor:false,sub:'harmonisch',modes:['Harmonisch Dur','Dorisch ♭5','Phrygisch ♭4','Lydisch ♭3','Mixolydisch ♭2','Lydisch ♯2 ♯5','Lokrisch ♭♭7']}};
@@ -159,6 +161,7 @@ function render(){
 function renderInfo(A){
  const sy=S.sys,g=A.degs[S.deg],kn=keyName(A.t,sy);let extra='';
  if(sy==='dur')extra=sig(A.N)+' · Paralleltonart '+dn(A.N[5]).toLowerCase()+'-Moll';
+ else if(sy==='moll')extra=sig(A.N)+' · Paralleltonart '+dn(A.N[2])+'-Dur';
  else if(sy==='hmoll')extra='Vorzeichen '+sig(spell(A.t,NATMIN))+' · Leitton '+dn(A.N[6]);
  else if(sy==='mmoll')extra='Vorzeichen '+sig(spell(A.t,NATMIN))+' · '+dn(A.N[5])+' und '+dn(A.N[6])+' erhöht';
  else extra='Vorzeichen '+sig(spell(A.t,MAJ))+' · 6. Stufe erniedrigt ('+dn(A.N[5])+')';
